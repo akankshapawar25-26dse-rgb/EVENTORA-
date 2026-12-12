@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="gh" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#312e81"/>
+      <stop offset="50%" stop-color="#6D5DFB"/>
+      <stop offset="100%" stop-color="#FF6B6B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#gh)"/>
+  <circle cx="650" cy="120" r="160" fill="rgba(255,255,255,0.09)"/>
+  <circle cx="150" cy="360" r="140" fill="rgba(17,24,39,0.22)"/>
+  <g transform="translate(65, 85)">
+    <rect width="670" height="280" rx="22" fill="rgba(17,24,39,0.55)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+    <rect x="32" y="34" width="130" height="28" rx="14" fill="#6D5DFB"/>
+    <text x="50" y="52" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">LIVE PASS • VIP</text>
+    <text x="32" y="112" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="34" font-weight="800" fill="#ffffff">Mumbai Tech Summit 2026</text>
+    <text x="32" y="148" font-family="Inter, Arial, sans-serif" font-size="16" fill="#cbd5e1">Jio World Convention Centre, BKC • 18 Dec 2026</text>
+    <line x1="32" y1="184" x2="638" y2="184" stroke="rgba(255,255,255,0.16)" stroke-dasharray="6 6"/>
+    <text x="32" y="226" font-family="Inter, Arial, sans-serif" font-size="14" fill="#94a3b8">TICKET CODE</text>
+    <text x="32" y="250" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff">EVT-2026-8841</text>
+    <rect x="520" y="202" width="115" height="48" rx="12" fill="#FF6B6B"/>
+    <text x="543" y="232" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Confirmed</text>
+  </g>
+</svg>

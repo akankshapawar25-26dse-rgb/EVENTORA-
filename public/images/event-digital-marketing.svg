@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="g8" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#g8)"/>
+  <g fill="rgba(255,255,255,0.16)">
+    <rect x="530" y="240" width="32" height="80" rx="6"/>
+    <rect x="576" y="195" width="32" height="125" rx="6"/>
+    <rect x="622" y="150" width="32" height="170" rx="6"/>
+    <rect x="668" y="110" width="32" height="210" rx="6"/>
+  </g>
+  <g transform="translate(56, 82)">
+    <rect width="132" height="32" rx="16" fill="rgba(255,255,255,0.16)"/>
+    <text x="20" y="21" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#bae6fd">EDUCATION</text>
+    <text x="0" y="95" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="38" font-weight="800" fill="#ffffff">Digital Marketing</text>
+    <text x="0" y="142" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="38" font-weight="800" fill="#67e8f9">Masterclass</text>
+    <text x="0" y="186" font-family="Inter, Arial, sans-serif" font-size="16" fill="#e0f2fe">Growth Funnels • SEO • Creator Strategy</text>
+  </g>
+</svg>

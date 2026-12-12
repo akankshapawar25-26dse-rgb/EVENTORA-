@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="g7" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f2937"/>
+      <stop offset="50%" stop-color="#4c1d95"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#g7)"/>
+  <g stroke="rgba(255,255,255,0.22)" stroke-width="2" fill="none">
+    <rect x="520" y="130" width="200" height="150" rx="20"/>
+    <circle cx="620" cy="205" r="46"/><circle cx="620" cy="205" r="24"/>
+    <rect x="575" y="110" width="90" height="20" rx="6"/>
+  </g>
+  <g transform="translate(56, 82)">
+    <rect width="175" height="32" rx="16" fill="rgba(255,255,255,0.14)"/>
+    <text x="18" y="21" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#fbcfe8">ARTS &amp; CULTURE</text>
+    <text x="0" y="95" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="40" font-weight="800" fill="#ffffff">Photography</text>
+    <text x="0" y="142" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="40" font-weight="800" fill="#f9a8d4">Workshop</text>
+    <text x="0" y="186" font-family="Inter, Arial, sans-serif" font-size="16" fill="#f1f5f9">Portrait Lighting • Composition • Street Walk</text>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="g6" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="55%" stop-color="#7f1d1d"/>
+      <stop offset="100%" stop-color="#FF6B6B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#g6)"/>
+  <g stroke="rgba(255,255,255,0.18)" stroke-width="3" fill="none">
+    <circle cx="630" cy="225" r="95"/>
+    <path d="M560 155 Q 630 225 700 295"/>
+    <path d="M700 155 Q 630 225 560 295"/>
+  </g>
+  <g transform="translate(56, 82)">
+    <rect width="105" height="32" rx="16" fill="rgba(255,255,255,0.16)"/>
+    <text x="20" y="21" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#fecaca">SPORTS</text>
+    <text x="0" y="95" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="40" font-weight="800" fill="#ffffff">National Sports</text>
+    <text x="0" y="142" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="40" font-weight="800" fill="#fca5a5">Championship</text>
+    <text x="0" y="186" font-family="Inter, Arial, sans-serif" font-size="16" fill="#fee2e2">Athletics • Pro Finals • Stadium Experience</text>
+  </g>
+</svg>

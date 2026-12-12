@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#g2)"/>
+  <circle cx="670" cy="340" r="150" fill="#6D5DFB" fill-opacity="0.25"/>
+  <circle cx="630" cy="110" r="90" fill="#FF6B6B" fill-opacity="0.22"/>
+  <g stroke="rgba(255,255,255,0.14)" stroke-width="2" fill="none">
+    <rect x="520" y="120" width="210" height="210" rx="24"/>
+    <path d="M555 270 L600 220 L635 245 L695 170"/>
+    <circle cx="695" cy="170" r="6" fill="#34d399" stroke="none"/>
+  </g>
+  <g transform="translate(56, 82)">
+    <rect width="120" height="32" rx="16" fill="rgba(255,255,255,0.14)"/>
+    <text x="20" y="21" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#99f6e4">BUSINESS</text>
+    <text x="0" y="95" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="40" font-weight="800" fill="#ffffff">Startup Connect</text>
+    <text x="0" y="142" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="40" font-weight="800" fill="#5eead4">Mumbai</text>
+    <text x="0" y="186" font-family="Inter, Arial, sans-serif" font-size="16" fill="#cbd5e1">Founders • Seed Investors • Live Pitch Arena</text>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#6D5DFB"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="78%" cy="25%" r="45%">
+      <stop offset="0%" stop-color="#FF6B6B" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FF6B6B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#g1)"/>
+  <rect width="800" height="450" fill="url(#glow1)"/>
+  <g stroke="rgba(255,255,255,0.12)" stroke-width="1" fill="none">
+    <circle cx="620" cy="140" r="140"/><circle cx="620" cy="140" r="95"/><circle cx="620" cy="140" r="50"/>
+    <path d="M0 360 Q 200 290 420 350 T 800 310"/>
+    <path d="M0 390 Q 240 320 460 380 T 800 340"/>
+  </g>
+  <g transform="translate(56, 82)">
+    <rect width="145" height="32" rx="16" fill="rgba(255,255,255,0.14)"/>
+    <text x="20" y="21" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#c7d2fe">TECHNOLOGY</text>
+    <text x="0" y="95" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="40" font-weight="800" fill="#ffffff">Mumbai Tech</text>
+    <text x="0" y="142" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="40" font-weight="800" fill="#a5b4fc">Summit 2026</text>
+    <text x="0" y="186" font-family="Inter, Arial, sans-serif" font-size="16" fill="#cbd5e1">Cloud • AI Engineering • Product Architecture</text>
+  </g>
+</svg>

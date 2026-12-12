@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="g12" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#065f46"/>
+      <stop offset="100%" stop-color="#14b8a6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#g12)"/>
+  <g stroke="rgba(255,255,255,0.22)" stroke-width="2" fill="none">
+    <circle cx="620" cy="215" r="88"/>
+    <path d="M565 245 L605 205 L635 225 L680 175"/>
+  </g>
+  <g transform="translate(56, 82)">
+    <rect width="132" height="32" rx="16" fill="rgba(255,255,255,0.16)"/>
+    <text x="20" y="21" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ccfbf1">EDUCATION</text>
+    <text x="0" y="95" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="38" font-weight="800" fill="#ffffff">Financial Literacy</text>
+    <text x="0" y="142" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="38" font-weight="800" fill="#5eead4">Workshop</text>
+    <text x="0" y="186" font-family="Inter, Arial, sans-serif" font-size="16" fill="#ccfbf1">Personal Wealth • Tax Basics • Smart Investing</text>
+  </g>
+</svg>

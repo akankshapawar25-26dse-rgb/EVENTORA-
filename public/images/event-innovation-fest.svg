@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="g9" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="50%" stop-color="#4338ca"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#g9)"/>
+  <g stroke="rgba(255,255,255,0.2)" stroke-width="2" fill="none">
+    <polygon points="620,105 710,160 710,270 620,325 530,270 530,160"/>
+    <polygon points="620,145 675,178 675,252 620,285 565,252 565,178"/>
+  </g>
+  <g transform="translate(56, 82)">
+    <rect width="145" height="32" rx="16" fill="rgba(255,255,255,0.15)"/>
+    <text x="20" y="21" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#a7f3d0">TECHNOLOGY</text>
+    <text x="0" y="95" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="38" font-weight="800" fill="#ffffff">College Innovation</text>
+    <text x="0" y="142" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="38" font-weight="800" fill="#6ee7b7">Fest 2026</text>
+    <text x="0" y="186" font-family="Inter, Arial, sans-serif" font-size="16" fill="#d1fae5">24-Hr Hackathon • Robotics • Project Expo</text>
+  </g>
+</svg>
