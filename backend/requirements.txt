@@ -1,0 +1,10 @@
+# Target runtime: Python 3.13, Django 5.2 LTS. Simple JWT 5.5.x declares Django 5.2 support.
+Django>=5.2,<5.3
+djangorestframework>=3.16,<4
+djangorestframework-simplejwt[crypto]>=5.5.1,<5.6
+google-auth>=2.40,<3
+requests>=2.32,<3
+mysqlclient>=2.2,<3
+django-cors-headers>=4.7,<5
+python-dotenv>=1.1,<2
+gunicorn>=23,<24

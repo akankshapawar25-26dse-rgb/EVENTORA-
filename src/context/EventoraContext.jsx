@@ -8,7 +8,7 @@ import {
 } from '../data/eventoraData';
 import { SEED_DATA_ENABLED } from '../config/api';
 import { eventoraApi, normalizeList, normalizeUser } from '../services/eventoraApi';
-import { clearAccessToken, setAccessToken } from '../services/apiClient';
+import { clearAccessToken, hasAccessToken, restoreSession, setAccessToken } from '../services/apiClient';
 
 const EventoraContext = createContext(null);
 
@@ -118,6 +118,7 @@ export function EventoraProvider({ children }) {
     if (SEED_DATA_ENABLED) return;
     setLoading(true);
     const errors = [];
+    await restoreSession();
     const [eventsResult, categoriesResult, userResult] = await Promise.allSettled([
       eventoraApi.getEvents(),
       eventoraApi.getCategories(),
@@ -169,6 +170,10 @@ export function EventoraProvider({ children }) {
   useEffect(() => {
     if (!SEED_DATA_ENABLED) void loadBackendData();
   }, [loadBackendData]);
+
+  useEffect(() => {
+    if (SEED_DATA_ENABLED) void restoreSession();
+  }, []);
 
   const showToast = (message, type = 'info') => {
     const id = Date.now() + Math.random();
@@ -229,6 +234,16 @@ export function EventoraProvider({ children }) {
     setAccessToken(response?.access || response?.access_token || response?.token);
     const user = normalizeUser(response);
     if (!user?.user_id) throw new Error('The backend sign-in response did not include a user ID.');
+    setCurrentUser(user);
+    await loadBackendData();
+    return user;
+  };
+
+  const signInGoogle = async (idToken) => {
+    const response = await eventoraApi.googleLogin(idToken);
+    setAccessToken(response?.access);
+    const user = normalizeUser(response);
+    if (!user?.user_id) throw new Error('The Google sign-in response did not include a user ID.');
     setCurrentUser(user);
     await loadBackendData();
     return user;
@@ -398,9 +413,11 @@ export function EventoraProvider({ children }) {
   };
 
   const logout = () => {
-    if (!SEED_DATA_ENABLED) {
+    if (hasAccessToken()) {
       void eventoraApi.logout().catch(() => undefined);
       clearAccessToken();
+    }
+    if (!SEED_DATA_ENABLED) {
       setBookings([]);
       setSavedIds([]);
       setUsers([]);
@@ -445,6 +462,7 @@ export function EventoraProvider({ children }) {
         toasts,
         showToast,
         signIn,
+        signInGoogle,
         signInDemo,
         toggleSavedEvent,
         addBooking,

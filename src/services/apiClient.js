@@ -1,6 +1,7 @@
 import { API_BASE_URL, API_ENDPOINTS } from '../config/api';
 
 let accessToken = null;
+let refreshInFlight = null;
 
 export class ApiError extends Error {
   constructor(message, { status = 0, code = 'API_ERROR', details = null } = {}) {
@@ -19,6 +20,45 @@ export function setAccessToken(token) {
 export function clearAccessToken() {
   accessToken = null;
 }
+
+export function hasAccessToken() {
+  return Boolean(accessToken);
+}
+
+function readCookie(name) {
+  if (typeof document === 'undefined') return '';
+  const entry = document.cookie.split('; ').find((part) => part.startsWith(`${name}=`));
+  return entry ? decodeURIComponent(entry.slice(name.length + 1)) : '';
+}
+
+async function renewAccessToken() {
+  if (!refreshInFlight) {
+    refreshInFlight = (async () => {
+      try {
+        let csrfToken = readCookie('csrftoken');
+        if (!csrfToken) {
+          await fetch(`${API_BASE_URL}${API_ENDPOINTS.csrf}`, { credentials: 'include' });
+          csrfToken = readCookie('csrftoken');
+        }
+        const response = await fetch(`${API_BASE_URL}${API_ENDPOINTS.refresh}`, {
+          method: 'POST',
+          credentials: 'include',
+          headers: csrfToken ? { 'X-CSRFToken': csrfToken } : {}
+        });
+        if (!response.ok) return false;
+        const payload = await response.json();
+        if (!payload?.access) return false;
+        setAccessToken(payload.access);
+        return true;
+      } catch {
+        return false;
+      }
+    })().finally(() => { refreshInFlight = null; });
+  }
+  return refreshInFlight;
+}
+
+export const restoreSession = () => renewAccessToken();
 
 function readErrorMessage(payload, status, path) {
   if (typeof payload === 'string' && payload.trim() && !/^\s*(?:<!doctype\s+html|<html|<head|<body)/i.test(payload)) {
@@ -44,7 +84,7 @@ function readErrorMessage(payload, status, path) {
   return 'The request could not be completed. Check your details and try again.';
 }
 
-export async function apiRequest(path, { method = 'GET', body, headers = {}, timeoutMs = 12000, signal } = {}) {
+export async function apiRequest(path, { method = 'GET', body, headers = {}, timeoutMs = 12000, signal, retryAuth = true } = {}) {
   if (!API_BASE_URL) {
     throw new ApiError('Eventora is not connected to its service yet. Please try again later.', { code: 'API_NOT_CONFIGURED' });
   }
@@ -60,6 +100,10 @@ export async function apiRequest(path, { method = 'GET', body, headers = {}, tim
     requestHeaders.set('Content-Type', 'application/json');
   }
   if (accessToken) requestHeaders.set('Authorization', `Bearer ${accessToken}`);
+  const csrfToken = readCookie('csrftoken');
+  if (csrfToken && !['GET', 'HEAD', 'OPTIONS', 'TRACE'].includes(method.toUpperCase())) {
+    requestHeaders.set('X-CSRFToken', csrfToken);
+  }
 
   try {
     const response = await fetch(`${API_BASE_URL}${path}`, {
@@ -78,6 +122,12 @@ export async function apiRequest(path, { method = 'GET', body, headers = {}, tim
       } else {
         payload = await response.text().catch(() => '');
       }
+    }
+
+    if (response.status === 401 && retryAuth && accessToken && ![
+      API_ENDPOINTS.googleLogin, API_ENDPOINTS.login, API_ENDPOINTS.refresh
+    ].includes(path) && await renewAccessToken()) {
+      return apiRequest(path, { method, body, headers, timeoutMs, signal, retryAuth: false });
     }
 
     if (!response.ok) {

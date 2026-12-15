@@ -36,6 +36,7 @@ export const eventoraApi = {
   updateUser: (id, patch) => apiPatch(API_ENDPOINTS.user(id), patch),
   updateProfile: (patch) => apiPatch(API_ENDPOINTS.profile, patch),
   login: (credentials) => apiPost(API_ENDPOINTS.login, credentials),
+  googleLogin: (idToken) => apiPost(API_ENDPOINTS.googleLogin, { id_token: idToken }),
   register: (user) => apiPost(API_ENDPOINTS.register, user),
   getCurrentUser: () => apiGet(API_ENDPOINTS.currentUser),
   logout: () => apiPost(API_ENDPOINTS.logout, {}),

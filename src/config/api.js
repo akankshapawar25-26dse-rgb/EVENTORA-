@@ -4,6 +4,9 @@ export const API_BASE_URL = configuredBaseUrl.replace(/\/+$/, '');
 export const SEED_DATA_ENABLED = import.meta.env?.VITE_ENABLE_SEED_DATA !== 'false';
 
 export const API_ENDPOINTS = Object.freeze({
+  csrf: '/auth/csrf/',
+  googleLogin: '/auth/google/',
+  refresh: '/auth/token/refresh/',
   login: '/auth/login/',
   register: '/auth/register/',
   currentUser: '/auth/me/',

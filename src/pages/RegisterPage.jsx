@@ -23,7 +23,7 @@ export default function RegisterPage({ queryString = '', navigate }) {
 
   const getStrength = () => {
     let score = 0;
-    if (password.length >= 6) score += 25;
+    if (password.length >= 8) score += 25;
     if (password.length >= 9) score += 25;
     if (/[A-Z]/.test(password) && /[0-9]/.test(password)) score += 25;
     if (/[^A-Za-z0-9]/.test(password)) score += 25;
@@ -41,7 +41,7 @@ export default function RegisterPage({ queryString = '', navigate }) {
     if (fullName.trim().length < 2) nextErrors.fullName = 'Please enter your full name (at least 2 characters).';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) nextErrors.email = 'Enter a valid email address.';
     if (!/^[0-9+\-\s()]{8,16}$/.test(phone.trim())) nextErrors.phone = 'Enter a valid phone number.';
-    if (password.length < 6) nextErrors.password = 'Password must be at least 6 characters.';
+    if (password.length < 8) nextErrors.password = 'Password must be at least 8 characters.';
     if (!confirmPassword || confirmPassword !== password) nextErrors.confirmPassword = 'Passwords do not match.';
     if (!acceptedTerms) nextErrors.terms = 'You must accept the terms to register.';
 
@@ -174,7 +174,7 @@ export default function RegisterPage({ queryString = '', navigate }) {
                     id="regPassword"
                     type={showPassword ? 'text' : 'password'}
                     className={`form-control pe-5 ${errors.password ? 'is-invalid' : ''}`}
-                    placeholder="Min. 6 characters"
+                    placeholder="Min. 8 characters"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                   />

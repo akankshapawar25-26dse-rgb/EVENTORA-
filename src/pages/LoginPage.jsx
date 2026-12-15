@@ -3,8 +3,53 @@ import { useEventora } from '../context/EventoraContext';
 import { EVENTORA_HERO_IMAGES } from '../data/eventoraData';
 import { getDashboardRoute } from '../utils/formatters';
 
+const GOOGLE_CLIENT_ID = import.meta.env?.VITE_GOOGLE_CLIENT_ID?.trim() || '';
+
+function GoogleSignInButton({ onCredential, onError, disabled }) {
+  const [ready, setReady] = useState(false);
+  const mountRef = React.useRef(null);
+  const handlersRef = React.useRef({ onCredential, onError });
+  handlersRef.current = { onCredential, onError };
+
+  useEffect(() => {
+    if (!GOOGLE_CLIENT_ID) return undefined;
+    let cancelled = false;
+    const initialize = () => {
+      if (cancelled || !window.google?.accounts?.id || !mountRef.current) return;
+      window.google.accounts.id.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        callback: ({ credential } = {}) => credential
+          ? handlersRef.current.onCredential(credential)
+          : handlersRef.current.onError('Google sign-in was cancelled or did not return a credential.'),
+        ux_mode: 'popup',
+        auto_select: false
+      });
+      window.google.accounts.id.renderButton(mountRef.current, { theme: 'outline', size: 'large', shape: 'rectangular', text: 'continue_with', width: 320 });
+      setReady(true);
+    };
+    if (window.google?.accounts?.id) initialize();
+    else {
+      let script = document.getElementById('google-identity-services');
+      if (!script) {
+        script = document.createElement('script');
+        script.id = 'google-identity-services';
+        script.src = 'https://accounts.google.com/gsi/client';
+        script.async = true;
+        script.defer = true;
+        document.head.appendChild(script);
+      }
+      script.addEventListener('load', initialize);
+      script.addEventListener('error', () => handlersRef.current.onError('Google sign-in could not be loaded. Check your connection and try again.'));
+    }
+    return () => { cancelled = true; };
+  }, []);
+
+  if (!GOOGLE_CLIENT_ID) return <p className="small text-secondary-ev text-center mt-3 mb-0">Google sign-in is unavailable until VITE_GOOGLE_CLIENT_ID is configured.</p>;
+  return <div className={`d-flex justify-content-center mt-3 ${disabled || !ready ? 'opacity-50 pe-none' : ''}`} ref={mountRef} aria-label="Continue with Google" />;
+}
+
 export default function LoginPage({ queryString = '', navigate }) {
-  const { signIn, signInDemo, seedDataEnabled, requestPasswordReset, showToast } = useEventora();
+  const { signIn, signInGoogle, signInDemo, seedDataEnabled, requestPasswordReset, showToast } = useEventora();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -12,6 +57,7 @@ export default function LoginPage({ queryString = '', navigate }) {
   const [errors, setErrors] = useState({});
   const [showForgotModal, setShowForgotModal] = useState(false);
   const [forgotEmail, setForgotEmail] = useState('');
+  const [googleLoading, setGoogleLoading] = useState(false);
 
   const nextPath = new URLSearchParams(queryString).get('next');
 
@@ -65,6 +111,19 @@ export default function LoginPage({ queryString = '', navigate }) {
     if (!demoUser) return;
     showToast(`Signed in as ${demoUser.full_name} (${role} demo).`, 'success');
     redirectAfterLogin(demoUser);
+  };
+
+  const handleGoogleCredential = async (credential) => {
+    setGoogleLoading(true);
+    try {
+      const user = await signInGoogle(credential);
+      showToast(`Welcome, ${user.full_name}.`, 'success');
+      redirectAfterLogin(user);
+    } catch (error) {
+      showToast(error.message || 'Google sign-in failed. Please try again.', 'error');
+    } finally {
+      setGoogleLoading(false);
+    }
   };
 
   return (
@@ -161,6 +220,10 @@ export default function LoginPage({ queryString = '', navigate }) {
               <i className="bi bi-arrow-right" />
             </button>
           </form>
+
+          <div className="text-center mt-3"><span className="small text-secondary-ev">or continue with</span></div>
+          <GoogleSignInButton onCredential={handleGoogleCredential} onError={(message) => showToast(message, 'error')} disabled={googleLoading} />
+          {googleLoading && <div className="small text-center text-secondary-ev mt-2" role="status">Signing in with Google…</div>}
 
           {seedDataEnabled && <div className="ev-demo-box mt-4">
             <div className="small fw-semibold text-dark mb-2">Quick Demo Access</div>

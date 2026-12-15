@@ -116,3 +116,13 @@ Vercel keeps prior deployments available for rollback. If a release fails, promo
 - **API calls fail:** confirm the backend is running, the base URL is correct, and CORS allows the frontend origin.
 - **No demo records appear:** check that `VITE_ENABLE_SEED_DATA=true`, then restart Vite.
 - **Deployed site shows missing event data:** check build-time environment variables and API responses in the browser network panel.
+
+## Django authentication deployment
+
+The Django service is in `backend/`. Use Python 3.13 with `backend/requirements.txt`, MySQL 8, a WSGI server, and HTTPS. Provide settings through environment secrets, run `python manage.py check --deploy`, inspect `python manage.py migrate --plan`, and apply reviewed migrations from a controlled release job. Keep `DJANGO_DEBUG=False`, set explicit `DJANGO_ALLOWED_HOSTS`, restrict CORS and CSRF origins to the frontend, set `COOKIE_SECURE=True`, and use distinct strong database and Django secrets. Do not expose MySQL publicly.
+
+Set `VITE_API_BASE_URL=https://api.example.com/api/v1` and `VITE_GOOGLE_CLIENT_ID` at frontend build time. The Google client ID must match the backend's `GOOGLE_CLIENT_ID`. Add only the frontend HTTPS origin to Google's authorized JavaScript origins and backend CORS/CSRF allowlists. The Google client secret is not used by this GIS ID-token flow and must never be embedded in Vite assets.
+
+The refresh cookie is HttpOnly, Secure in production, scoped to `/api/v1/auth/`, and SameSite=Lax by default. If frontend and API are cross-site, configure SameSite=None and retain CSRF checks, trusted origins, and `X-CSRFToken` headers. Verify browser behavior with the actual deployment domains before rollout.
+
+No database, OAuth client, deployment target, or production credentials were supplied. No migrations have been applied and no deployment or live Google authentication is claimed.
