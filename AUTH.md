@@ -127,7 +127,8 @@ There are two environment files because Vite builds the public frontend and Djan
 ### Development and production variable differences
 
 - Local development uses `DJANGO_DEBUG=True`, `COOKIE_SECURE=False`, local allowed hosts, and local CORS/CSRF origins. Never copy these settings unchanged to production.
-- Production uses `DJANGO_DEBUG=False`, real HTTPS hostnames, `COOKIE_SECURE=True`, strong separate signing keys, exact CORS/CSRF origins, and private production MySQL credentials. The Django settings enable HTTPS redirects by default when debug is off. Terminate HTTPS correctly at the production proxy.
+- Production uses `DJANGO_DEBUG=False`, real HTTPS hostnames, `COOKIE_SECURE=True`, `SECURE_SSL_REDIRECT=True`, strong separate signing keys, exact CORS/CSRF origins, and private production MySQL credentials. The checked-in backend environment example is for local HTTP and explicitly sets `SECURE_SSL_REDIRECT=False`; change that value for production. Enable HSTS only after confirming the whole domain is HTTPS and reviewing Django's HSTS guidance. Terminate HTTPS correctly at the production proxy.
+- For production frontend builds, set `VITE_ENABLE_SEED_DATA=false` so demo login and seed records are not presented as live data. The backend in this repository currently implements authentication and health endpoints; event, booking, dashboard, profile, newsletter, and password-reset endpoints are still outstanding.
 - The SQL dump's database name is `Eventora_DB`; use that only if the database provider has actually created/imported that database. Use provider-supplied values for the username, password, host, and port.
 
 ## E. Google Login activation checklist

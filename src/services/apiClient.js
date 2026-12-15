@@ -2,6 +2,7 @@ import { API_BASE_URL, API_ENDPOINTS } from '../config/api';
 
 let accessToken = null;
 let refreshInFlight = null;
+let csrfTokenValue = null;
 
 export class ApiError extends Error {
   constructor(message, { status = 0, code = 'API_ERROR', details = null } = {}) {
@@ -31,15 +32,25 @@ function readCookie(name) {
   return entry ? decodeURIComponent(entry.slice(name.length + 1)) : '';
 }
 
+async function getCsrfToken() {
+  const cookieToken = readCookie('csrftoken');
+  if (cookieToken) {
+    csrfTokenValue = cookieToken;
+    return cookieToken;
+  }
+  if (csrfTokenValue) return csrfTokenValue;
+  const response = await fetch(`${API_BASE_URL}${API_ENDPOINTS.csrf}`, { credentials: 'include' });
+  if (!response.ok) return '';
+  const payload = await response.json().catch(() => null);
+  csrfTokenValue = payload?.csrfToken || '';
+  return csrfTokenValue;
+}
+
 async function renewAccessToken() {
   if (!refreshInFlight) {
     refreshInFlight = (async () => {
       try {
-        let csrfToken = readCookie('csrftoken');
-        if (!csrfToken) {
-          await fetch(`${API_BASE_URL}${API_ENDPOINTS.csrf}`, { credentials: 'include' });
-          csrfToken = readCookie('csrftoken');
-        }
+        const csrfToken = await getCsrfToken();
         const response = await fetch(`${API_BASE_URL}${API_ENDPOINTS.refresh}`, {
           method: 'POST',
           credentials: 'include',
@@ -100,7 +111,10 @@ export async function apiRequest(path, { method = 'GET', body, headers = {}, tim
     requestHeaders.set('Content-Type', 'application/json');
   }
   if (accessToken) requestHeaders.set('Authorization', `Bearer ${accessToken}`);
-  const csrfToken = readCookie('csrftoken');
+  let csrfToken = readCookie('csrftoken') || csrfTokenValue || '';
+  if (path === API_ENDPOINTS.logout && !csrfToken) {
+    try { csrfToken = await getCsrfToken(); } catch { csrfToken = ''; }
+  }
   if (csrfToken && !['GET', 'HEAD', 'OPTIONS', 'TRACE'].includes(method.toUpperCase())) {
     requestHeaders.set('X-CSRFToken', csrfToken);
   }

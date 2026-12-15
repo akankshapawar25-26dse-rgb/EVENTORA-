@@ -9,6 +9,11 @@ class UnsignedBigAutoField(models.BigAutoField):
             return "bigint UNSIGNED AUTO_INCREMENT"
         return super().db_type(connection)
 
+    def rel_db_type(self, connection):
+        if connection.vendor == "mysql":
+            return "bigint UNSIGNED"
+        return super().rel_db_type(connection)
+
 
 class UserManager(BaseUserManager):
     use_in_migrations = False

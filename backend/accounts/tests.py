@@ -1,5 +1,6 @@
 from unittest.mock import ANY, patch
 from datetime import timedelta
+from types import SimpleNamespace
 
 from django.db import connection
 from django.test import TransactionTestCase, override_settings
@@ -125,6 +126,20 @@ class GoogleLoginTests(TransactionTestCase):
         self.assertIn("access", response.data)
         self.assertNotEqual(response.cookies["eventora_refresh"].value, original)
 
+    def test_csrf_bootstrap_token_allows_cookie_refresh(self):
+        user = User.objects.create_user(email="person@example.com", full_name="Person")
+        refresh = str(RefreshToken.for_user(user))
+        csrf_client = APIClient(enforce_csrf_checks=True)
+        csrf_client.cookies["eventora_refresh"] = refresh
+        rejected = csrf_client.post("/api/v1/auth/token/refresh/", {}, format="json")
+        self.assertEqual(rejected.status_code, 403)
+        bootstrap = csrf_client.get("/api/v1/auth/csrf/")
+        accepted = csrf_client.post(
+            "/api/v1/auth/token/refresh/", {}, format="json",
+            HTTP_X_CSRFTOKEN=bootstrap.data["csrfToken"],
+        )
+        self.assertEqual(accepted.status_code, 200)
+
     def test_logout_invalidates_refresh_token(self):
         user = User.objects.create_user(email="person@example.com", full_name="Person")
         refresh = RefreshToken.for_user(user)
@@ -158,6 +173,11 @@ class GoogleLoginTests(TransactionTestCase):
         response = self.client.get("/api/health/database/")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.data, {"status": "ok", "database": "available"})
+
+    def test_mysql_foreign_keys_keep_existing_unsigned_user_id_type(self):
+        mysql_connection = SimpleNamespace(vendor="mysql")
+        self.assertEqual(User._meta.pk.db_type(mysql_connection), "bigint UNSIGNED AUTO_INCREMENT")
+        self.assertEqual(User._meta.pk.rel_db_type(mysql_connection), "bigint UNSIGNED")
 
     @staticmethod
     def claims(**updates):
